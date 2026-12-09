@@ -1,0 +1,14 @@
+{
+ "W": 2.02,
+ "E": 2.68,
+ "S": 41.49,
+ "N": 41.86,
+ "zoom": 12,
+ "width": 1923,
+ "height": 1443,
+ "hmin": 0.0,
+ "hmax": 1677.19921875,
+ "metres_x": 54877.723856376426,
+ "metres_y": 40912.37999999971,
+ "font": "Terrain Tiles (Mapzen / AWS Open Data): SRTM, EU-DEM i altres; atribuci\u00f3 obligat\u00f2ria"
+}

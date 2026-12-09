@@ -13,6 +13,9 @@ const files = {
   'gsap/dist/Flip.min.js': 'Flip.min.js',
   'gsap/dist/SplitText.min.js': 'SplitText.min.js',
   'qrcode-generator/qrcode.js': 'qrcode.js',
+  'three/build/three.module.js': 'three.module.js',
+  'three/build/three.core.js': 'three.core.js',
+  'gsap/dist/ScrollTrigger.min.js': 'ScrollTrigger.min.js',
 };
 mkdirSync('vendor/fonts', { recursive: true });
 for (const [src, dst] of Object.entries(files)) cpSync(nm + src, 'vendor/' + dst);

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Valia · El Vallès que encara no has viscut</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="css/ruta.css">
+</head>
+<body>
+<!--
+  LA RUTA VALIA · versió de scroll (com els vídeos de referència)
+  El scroll reprodueix el vol 3D sobre el relleu REAL del Vallès Oriental, fotograma a fotograma.
+  Per presentar amb el comandament: → / ↓ / AvPàg / espai salten a l'escena següent; ← / ↑ / RePàg tornen.
+-->
+<canvas id="vol"></canvas>
+<div class="vinyeta"></div>
+
+<header class="nav">
+  <a class="marca" href="#"><svg viewBox="0 0 64 64"><path d="M32 4C14 18 10 38 32 60 54 38 50 18 32 4Z" fill="#00A86B"/><path d="M32 14V56" stroke="#0B3D2A" stroke-width="4"/></svg>VALIA</a>
+  <nav><span class="pill">La ruta</span><a class="pill plena" href="index.html">Presentació</a></nav>
+</header>
+
+<footer class="peu">
+  <span class="idx"><b id="idx-n">01</b> — <span id="idx-nom">VALLÈS</span></span>
+  <span class="barra"><i id="barra"></i></span>
+  <span class="temps"><span id="t-act">00:00</span> / <span id="t-tot">00:12</span></span>
+</footer>
+
+<main id="scroll">
+  <!-- Cada escena: paraula gegant + subtítol en cursiva + font. L'alçada marca quanta estona de vol li toca. -->
+  <section class="escena" data-nom="Vallès" style="height:220vh">
+    <div class="text"><p class="pre">01 · Vallès Oriental</p><h2 class="gegant">Vallès</h2><p class="sub"><span data-dada="poblacio">428.782</span> persones hi viuen. La majoria no el coneix.</p></div>
+  </section>
+  <section class="escena" data-nom="Montseny" style="height:220vh">
+    <div class="text"><p class="pre">02 · Parc Natural</p><h2 class="gegant">Montseny</h2><p class="sub"><span data-dada="visites_montseny">522.917</span> visites l'any.</p></div>
+  </section>
+  <section class="escena" data-nom="Cotxe" style="height:200vh">
+    <div class="text"><p class="pre">03 · Com hi arribem</p><h2 class="gegant">&lt;6<em>&nbsp;%</em></h2><p class="sub">hi arriba en transport públic. La resta, en cotxe.</p></div>
+  </section>
+  <section class="escena" data-nom="Fageda" style="height:220vh">
+    <div class="text"><p class="pre">04 · Santa Fe del Montseny</p><h2 class="gegant">Fageda</h2><p class="sub">A una tarda de casa. Entre boira.</p></div>
+  </section>
+  <section class="escena" data-nom="38" style="height:220vh">
+    <div class="text"><p class="pre">05 · Un territori</p><h2 class="gegant"><span data-dada="municipis">38</span></h2><p class="sub">municipis. El <span data-dada-text="pressio_poblacio">70,8 %</span> de la gent viu on hi ha només el <span data-dada-text="pressio_places">23,8 %</span> de les places turístiques.</p></div>
+  </section>
+  <section class="escena final" data-nom="Valia" style="height:240vh">
+    <div class="text"><p class="pre">06 · La ruta</p><h2 class="gegant">Valia</h2><p class="sub">El Vallès que encara no has viscut.</p></div>
+    <div id="etiquetes"></div>
+  </section>
+
+  <!-- Com el carrusel «Five pizzas, one fire» -->
+  <section class="fosc cartes-sec" data-nom="Microaventures">
+    <div class="cap"><p class="pre">07 · Microaventures</p><h2 class="titol">Quatre apps. <em>Una tarda.</em></h2></div>
+    <div class="cartes">
+      <article class="carta"><div class="ill" style="--h:150"></div><span class="n">01</span><h3>Ruta a mida</h3><p>«2 hores per Caldes, patrimoni i un lloc per menjar.»</p></article>
+      <article class="carta"><div class="ill" style="--h:30"></div><span class="n">02</span><h3>Patrimoni</h3><p>Termes romans i font del Lleó, explicats sobre el terreny.</p></article>
+      <article class="carta"><div class="ill" style="--h:95"></div><span class="n">03</span><h3>Producte Km0</h3><p>Un punt Km0 a la ruta <span class="ex">exemple</span>.</p></article>
+      <article class="carta"><div class="ill" style="--h:200"></div><span class="n">04</span><h3>Bescanvi</h3><p>Els punts de la ruta es bescanvien al comerç del poble.</p></article>
+    </div>
+  </section>
+
+  <section class="fosc tancar" data-nom="Surt">
+    <h2 class="lema">Surt.<br><em>Explora.</em><br>Suma.</h2>
+    <p class="sub">Treball de Recerca · Vallès Oriental</p>
+  </section>
+  <p class="credits">Relleu: Terrain Tiles (Mapzen / AWS Open Data · SRTM, EU-DEM) · posicions dels nuclis aproximades · escena 3D pròpia · dades: <span id="fonts-peu"></span></p>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="js/dades.js"></script>
+<script src="assets/seq/vol/manifest.js"></script>
+<script src="js/ruta.js"></script>
+</body>
+</html>

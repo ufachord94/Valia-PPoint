@@ -1,6 +1,15 @@
 # La ruta Valia · presentació del TR
 
 Presentació web (reveal.js + GSAP) segons la *Guia de la presentació del TR · Valia* (08/12/2026).
+
+## ★ `ruta.html` · el vol amb scroll (com els vídeos de referència)
+Un sol viatge de càmera sobre el **relleu real** del Vallès Oriental: plana amb les llums dels pobles → Montseny →
+Turó de l'Home → fageda de Santa Fe entre boira → ens enlairem → el territori es fa mapa i hi apareix la ruta Valia.
+El scroll reprodueix el vol fotograma a fotograma; cada escena té una paraula gegant (Vallès · Montseny · <6 % · Fageda · 38 · Valia).
+- Obrir: doble clic a `ruta.html`. Per presentar amb el comandament: **→ / AvPàg** salta a l'escena següent.
+- Tornar a renderitzar el vol (si canvia la càmera o l'estètica): `node render/render.mjs 360 1600 900`
+  (escena 3D a `render/escena.js`; es pot veure en directe servint la carpeta i obrint `render/escena.html?t=0.5`).
+- Relleu: Terrain Tiles (Mapzen / AWS Open Data), descarregat amb `python3 tools/dem/fetch_dem.py`.
 12 parades · 12:40 sobre 15 min · funciona **sense internet**, amb doble clic a `index.html` (Chrome o Edge).
 
 ## Obrir-la
