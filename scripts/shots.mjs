@@ -8,7 +8,7 @@ const [w, h] = (process.argv[2] || '1920x1080').split('x').map(Number);
 const dir = `captures/${w}x${h}`; mkdirSync(dir, { recursive: true });
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: w, height: h } });
 const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
-await p.goto('file://' + resolve('index.html') + (process.argv[3] || '?estatic'));
+await p.goto('file://' + resolve('presentacio.html') + (process.argv[3] || '?estatic'));
 await p.waitForFunction(() => window.deck && deck.isReady()); await p.waitForTimeout(400);
 const total = await p.evaluate(() => deck.getTotalSlides());
 for (let i = 0; i < total; i++) {

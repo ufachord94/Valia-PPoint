@@ -76,15 +76,14 @@
 
   // ---------- carrusel horitzontal ----------
   const cs = $('.cartes-sec'), cartes = $('.cartes');
-  gsap.to('#vol, #etiquetes', { opacity: .18, scrollTrigger: { trigger: cs, start: 'top bottom', end: 'top 30%', scrub: true } });
+  gsap.to('#etiquetes', { autoAlpha: 0, scrollTrigger: { trigger: cs, start: 'top 95%', end: 'top 70%', scrub: true } });
+  gsap.to('#vol', { opacity: .18, scrollTrigger: { trigger: cs, start: 'top bottom', end: 'top 30%', scrub: true } });
   gsap.fromTo(cartes, { x: () => innerWidth * .35 }, { x: () => -(cartes.scrollWidth - innerWidth * .65), ease: 'none', scrollTrigger: { trigger: cs, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } });
 
   // ---------- tancament: tornem a la primera imatge del Vallès ----------
   const tc = $('.tancar');
   ScrollTrigger.create({ trigger: tc, start: 'top 60%', onEnter: () => { estat.objectiu = estat.f = 0; ultim = -1; }, onLeaveBack: () => { estat.objectiu = estat.f = SEQ.frames - 1; ultim = -1; } });
   gsap.to('#vol', { opacity: .9, scrollTrigger: { trigger: tc, start: 'top 60%', end: 'top 10%', scrub: true } });
-  gsap.set('#etiquetes', { autoAlpha: 1 });
-  ScrollTrigger.create({ trigger: tc, start: 'top 60%', onToggle: st => gsap.to('#etiquetes', { autoAlpha: st.isActive || st.progress > 0 ? 0 : 1, duration: .3 }) });
   const lema = new SplitText($('.lema', tc), { type: 'lines' });
   gsap.from(lema.lines, { opacity: 0, y: 60, filter: 'blur(12px)', stagger: .15, scrollTrigger: { trigger: tc, start: 'top 50%', end: 'top 0%', scrub: .6 } });
 

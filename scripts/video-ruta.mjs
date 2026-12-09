@@ -9,7 +9,7 @@ const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: 'captures/video-tmp', size: { width: 1280, height: 720 } } });
 const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
-await p.goto('file://' + resolve('ruta.html'));
+await p.goto('file://' + resolve('index.html'));
 await p.waitForFunction(() => document.querySelector('#carrega')?.classList.contains('fora'), null, { timeout: 120000 });
 await p.waitForTimeout(800);
 const max = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);

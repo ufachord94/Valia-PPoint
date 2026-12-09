@@ -38,14 +38,14 @@ body { margin: 0; color: var(--crema); font-family: var(--sans); -webkit-font-sm
 /* ---------- carrusel de microaventures ---------- */
 .fosc { position: relative; background: linear-gradient(#070d1800, #070d18 18vh); }
 .cartes-sec { height: 300vh; }
-.cartes-sec .cap { position: sticky; top: 0; padding: 16vh 4vw 0; text-align: center; }
+.cartes-sec .pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 6vh; overflow: hidden; }
+.cartes-sec .cap { padding: 0 4vw; text-align: center; }
 .titol { font: 300 clamp(48px, 5.4vw, 96px)/1 var(--serif); letter-spacing: -.03em; margin: 0; }
 .titol em { color: var(--menta); }
-.cartes { position: sticky; top: 36vh; display: flex; gap: 2.4vw; padding: 0 4vw; will-change: transform; }
-.carta { flex: none; width: min(26vw, 420px); }
+.cartes { display: flex; gap: 2.4vw; padding: 0 4vw; will-change: transform; }
+.carta { flex: none; width: min(24vw, 380px); }
 .carta .ill { aspect-ratio: 4/5; border-radius: 6px; overflow: hidden; position: relative;
-  background: radial-gradient(circle at 30% 30%, hsl(var(--h) 55% 45%), hsl(var(--h) 45% 14%) 75%); }
-.carta .ill::after { content: ''; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 60% 70%, transparent 0 14px, rgba(143,217,182,.14) 15px 16px); }
+  background-size: cover; background-position: center; aspect-ratio: 4/4.4; }
 .carta .n { display: block; font: 500 12px ui-monospace, monospace; letter-spacing: .2em; color: rgba(244,239,230,.6); margin: 18px 0 6px; }
 .carta h3 { font: 400 32px var(--serif); margin: 0 0 6px; }
 .carta p { margin: 0; font-size: 16px; line-height: 1.45; color: rgba(244,239,230,.75); max-width: 34ch; }

@@ -2,18 +2,18 @@
 
 Presentació web (reveal.js + GSAP) segons la *Guia de la presentació del TR · Valia* (08/12/2026).
 
-## ★ `ruta.html` · el vol amb scroll (com els vídeos de referència)
+## ★ `index.html` · el vol amb scroll (com els vídeos de referència)
 Un sol viatge de càmera sobre el **relleu real** del Vallès Oriental: plana amb les llums dels pobles → Montseny →
 Turó de l'Home → fageda de Santa Fe entre boira → ens enlairem → el territori es fa mapa i hi apareix la ruta Valia.
 El scroll reprodueix el vol fotograma a fotograma; cada escena té una paraula gegant (Vallès · Montseny · <6 % · Fageda · 38 · Valia).
-- Obrir: doble clic a `ruta.html`. Per presentar amb el comandament: **→ / AvPàg** salta a l'escena següent.
+- Obrir: doble clic a `index.html`. Les diapositives clàssiques (reveal.js, 12 parades i notes de l'orador) són a `presentacio.html`. Per presentar amb el comandament: **→ / AvPàg** salta a l'escena següent.
 - Tornar a renderitzar el vol (si canvia la càmera o l'estètica): `node render/render.mjs 360 1600 900`
   (escena 3D a `render/escena.js`; es pot veure en directe servint la carpeta i obrint `render/escena.html?t=0.5`).
 - Relleu: Terrain Tiles (Mapzen / AWS Open Data), descarregat amb `python3 tools/dem/fetch_dem.py`.
-12 parades · 12:40 sobre 15 min · funciona **sense internet**, amb doble clic a `index.html` (Chrome o Edge).
+12 parades · 12:40 sobre 15 min · funciona **sense internet**, amb doble clic (Chrome o Edge).
 
-## Obrir-la
-- Doble clic a `index.html`. Per presentar: **S** obre la vista de l'orador (notes, temps i pantalla següent).
+## Diapositives (`presentacio.html`)
+- Doble clic a `presentacio.html`. Per presentar: **S** obre la vista de l'orador (notes, temps i pantalla següent).
 - No cal instal·lar res: les biblioteques ja són a `vendor/`.
 
 | Tecla | Fa |
@@ -26,14 +26,14 @@ El scroll reprodueix el vol fotograma a fotograma; cada escena té una paraula g
 | V | Pla B de la demo: vídeo de 20 s |
 | B / . | Pantalla negra |
 
-Paràmetres d'URL: `index.html?final` (sense marques) · `?estatic` (sense animacions).
+Paràmetres d'URL: `presentacio.html?final` (sense marques) · `?estatic` (sense animacions).
 
 ## On es canvia cada cosa
 | Fitxer | Què hi ha |
 |---|---|
 | `dades.json` | **Totes les xifres**, amb font, any i estat. Després d'editar: `npm run dades` |
 | `js/config.js` | URL de Slido, de l'app i de la versió de lectura (QR), PWA local i vídeo del pla B |
-| `index.html` | Titulars, textos i notes de l'orador (`<aside class="notes">`) |
+| `presentacio.html` | Titulars, textos i notes de l'orador (`<aside class="notes">`) |
 | `css/valia.css` | Colors, tipografia i escala |
 | `assets/seq/` | Seqüències de fotogrames de Blender |
 
