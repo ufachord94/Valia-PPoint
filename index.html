@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Valia · El Vallès que encara no has viscut</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/reset.css">
+<link rel="stylesheet" href="vendor/reveal.css">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="css/valia.css">
+</head>
+<body>
+<!--
+  LA RUTA VALIA · presentació del TR
+  Tecles: → / espai avançar · ↓ annex · S vista de l'orador · A sense animacions
+          P mode final (amaga marques PENDENT) · V vídeo de la demo (pla B) · B pantalla negra
+  Tota xifra surt de dades.json (npm run dades). Text marcat amb class="pendent" = s'ha de copiar del TR final.
+-->
+<div id="modes"><span class="esb">Esborrany · P per amagar marques</span><span class="sa">Sense animacions</span></div>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ===================================================== 0 · PORTADA -->
+<section class="cine portada" data-stop="0" data-background-color="#0B3D2A" data-anim="portada">
+  <svg class="relleu" data-seed="7" data-lines="22"></svg>
+  <svg class="comarca pendent" data-pendent="Silueta provisional · substituir per SVG ICGC" viewBox="0 0 900 760">
+    <path class="silueta" d="M120 380 C 90 250 180 140 300 120 C 380 100 430 40 520 70 C 610 100 700 80 760 160 C 830 250 800 330 840 420 C 870 500 790 600 690 620 C 600 640 560 720 450 700 C 360 690 300 640 220 610 C 140 580 140 480 120 380 Z"/>
+    <path class="ruta-portada" d="M250 560 C 320 500 300 420 380 380 S 520 360 540 280 S 640 200 700 230"/>
+    <circle class="ruta-fi" cx="700" cy="230" r="14" fill="#00A86B"/>
+  </svg>
+  <div class="marc" style="justify-content:flex-end">
+    <div class="logo"><svg viewBox="0 0 64 64"><path d="M32 4C14 18 10 38 32 60 54 38 50 18 32 4Z" fill="#00A86B"/><path d="M32 14V56" stroke="#0B3D2A" stroke-width="3"/></svg>Valia</div>
+    <h1 style="margin-top:40px">La ruta<br><em>Valia</em></h1>
+    <p class="eslogan">El Vallès que encara no has viscut</p>
+  </div>
+  <aside class="notes">Pantalla en bucle mentre el tribunal s'asseu. No parlem. A1 es col·loca al centre amb el comandament.</aside>
+</section>
+
+<!-- ===================================================== 1 · GANXO (Fageda de Santa Fe del Montseny) -->
+<section class="cine" data-stop="1" data-background-color="#000" data-anim="negre">
+  <div class="marc centre"><p class="una-pregunta">Una pregunta ràpida.</p></div>
+  <aside class="notes">[0:00–0:05] A1, de peu, sense parlar encara. So de bosc suau (si n'hi ha). Esperem 3 segons i avancem.</aside>
+</section>
+
+<section class="cine" data-stop="1" data-background-color="#0B3D2A" data-anim="votacio">
+  <svg class="relleu" data-seed="3" data-lines="18"></svg>
+  <div class="marc">
+    <div class="parada"><span class="num">1</span>Fageda de Santa Fe · Montseny</div>
+    <div class="cols c-7-5" style="align-items:start">
+      <div>
+        <h2 class="titular" style="font-size:56px">El Montseny rep més de mig milió de visites l'any. <em>Quantes hi arriben en transport públic?</em></h2>
+        <div class="opcions">
+          <div class="opcio"><b>A</b>La meitat</div>
+          <div class="opcio"><b>B</b>Una de cada quatre</div>
+          <div class="opcio"><b>C</b>Una de cada deu</div>
+          <div class="opcio correcta"><b>D</b>Menys del 6 %</div>
+        </div>
+      </div>
+      <div class="qr-box" style="margin-top:40px">
+        <div class="qr" data-qr="slido">Slido</div>
+        <span>Voteu · <span class="temps" data-compte="15">15 s</span></span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">[0:05–0:25] A1: «El Montseny és el nostre parc. Quants de vosaltres hi arribeu en bus o tren? Voteu: tenim 15 segons.» Sense Slido: a mà alçada, A1 compta mans.
+Tecla → quan s'acabi el compte enrere (no depèn que Slido carregui).</aside>
+</section>
+
+<section class="cine" data-stop="1" data-background-color="#0B3D2A" data-anim="revelacio">
+  <svg class="relleu" data-seed="3" data-lines="18"></svg>
+  <div class="marc">
+    <div class="parada"><span class="num">1</span>Fageda de Santa Fe · Montseny</div>
+    <div class="cols c-5-7">
+      <div>
+        <div class="mega"><small>≤</small><span class="count" data-dada="bus_parc" data-dec="1">5,5</span><small>&nbsp;%</small></div>
+        <p class="lead" style="margin-top:24px">de les <b class="count" data-dada="visites_montseny">522.917</b> visites hi arriben en transport públic. <em>La resta, en cotxe.</em></p>
+      </div>
+      <div class="opcions revelat" style="grid-template-columns:1fr; opacity:.9">
+        <div class="opcio"><b>A</b>La meitat</div>
+        <div class="opcio"><b>B</b>Una de cada quatre</div>
+        <div class="opcio"><b>C</b>Una de cada deu</div>
+        <div class="opcio correcta"><b>D</b>Menys del 6 %</div>
+      </div>
+    </div>
+  </div>
+  <p class="font-peu" data-font="bus_parc"></p>
+  <aside class="notes">[0:25–0:38] A1: «Menys del 6 %. La resta hi arriba en cotxe. I la majoria de nosaltres no hi anem mai.»
+El comptador puja en 0,8 s mentre ho diem. Cap altra cifra gran a la vegada.</aside>
+</section>
+
+<section class="cine" data-stop="1" data-background-color="#0B3D2A" data-seq="vol-ganxo" data-seq-frames="150" data-anim="seq">
+  <div class="seq"><canvas></canvas><svg class="seq-fallback relleu" data-seed="11" data-lines="30"></svg><div class="vinyeta"></div><span class="seq-info"></span></div>
+  <aside class="notes">[0:38–0:46] Silenci. Vol de dron de la plana del Vallès fins a la fageda, entre boira (render de Blender, ≤ 8 s). Deixem respirar la imatge.</aside>
+</section>
+
+<section class="cine" data-stop="1" data-background-color="#0B3D2A" data-anim="eslogan">
+  <svg class="relleu" data-seed="11" data-lines="30"></svg>
+  <div class="marc centre">
+    <div class="logo" style="margin-bottom:48px"><svg viewBox="0 0 64 64"><path d="M32 4C14 18 10 38 32 60 54 38 50 18 32 4Z" fill="#00A86B"/><path d="M32 14V56" stroke="#0B3D2A" stroke-width="3"/></svg>Valia</div>
+    <p class="mega split" style="font-size:150px">El Vallès que <em>encara</em><br>no has viscut.</p>
+    <p class="etq fragment" style="margin-top:56px;font-size:30px"><span class="pendent" data-pendent="Noms">[A1]</span> i <span class="pendent" data-pendent="Noms">[A2]</span> · Treball de Recerca · <span class="pendent" data-pendent="Títol exacte del TR final">[títol del TR]</span></p>
+  </div>
+  <aside class="notes">[0:46–0:55] A2: «Tenim un territori ple de natura, patrimoni i producte local, però desconnectat de la gent que hi viu.»
+[0:55–1:00] → fragment amb els noms. A2: «Som [A1] i [A2], i aquesta és la nostra recerca.»
+Pont: «I la pregunta que ens vam fer és aquesta.»</aside>
+</section>
+
+<!-- ===================================================== 2 · PREGUNTA I ABAST (Turó de l'Home) -->
+<section class="dades" data-stop="2" data-background-color="#F1FBF6" data-anim="banderes">
+  <svg class="relleu" data-seed="5" data-lines="14"></svg>
+  <div class="marc">
+    <div class="parada"><span class="num">2</span>Pregunta i abast · Turó de l'Home</div>
+    <h2 class="titular">Volem saber si una app pot <em>reconnectar la gent amb el seu territori</em>.</h2>
+    <p class="pregunta-literal pendent" data-pendent="Copiar literal del TR final">«És viable la creació d'una empresa … [pregunta literal del TR final]?»</p>
+    <div class="banderes">
+      <div class="bandera fragment puja" data-id="h1"><svg viewBox="0 0 54 64"><path d="M6 4V62" stroke="#0B3D2A" stroke-width="4"/><path d="M8 6H48L40 18 48 30H8Z" fill="#00A86B"/></svg><div><div class="h">H1</div><p class="pendent" data-pendent="Hipòtesi del TR final">Hipòtesi d'ús i usabilitat</p></div></div>
+      <div class="bandera fragment puja" data-id="h2"><svg viewBox="0 0 54 64"><path d="M6 4V62" stroke="#0B3D2A" stroke-width="4"/><path d="M8 6H48L40 18 48 30H8Z" fill="#00A86B"/></svg><div><div class="h">H2</div><p class="pendent" data-pendent="Hipòtesi del TR final">Hipòtesi d'impacte territorial</p></div></div>
+      <div class="bandera fragment puja" data-id="h3"><svg viewBox="0 0 54 64"><path d="M6 4V62" stroke="#0B3D2A" stroke-width="4"/><path d="M8 6H48L40 18 48 30H8Z" fill="#00A86B"/></svg><div><div class="h">H3</div><p class="pendent" data-pendent="Hi és al TR final? Si no, 2 banderes">Hipòtesi d'economia i màrqueting</p></div></div>
+    </div>
+    <div class="abast fragment">
+      <span class="dins">Estudiem la viabilitat <b>tècnica</b>, <b>d'ús</b> i <b>d'impacte territorial</b>.</span>
+      <span class="fora"><s>Viabilitat econòmica</s> → fora d'abast, és el pas següent.</span>
+    </div>
+  </div>
+  <aside class="notes">[0:50] A2. Llegim la pregunta tal com és al TR. Tres banderes: les hipòtesis (tornaran al final amb el veredicte).
+Frase clau (alerta 1): «Quan diem viable, parlem de viabilitat tècnica, d'ús i d'impacte territorial. L'econòmica queda fora de l'abast i és el pas següent.»
+Pregunta probable: «On és l'estudi econòmic?» → la mateixa frase + «ho diem a Limitacions».
+Pont: «Per respondre-la, hem fet servir cinc mètodes.»</aside>
+</section>
+
+<!-- ===================================================== 3 · METODOLOGIA (vol sobre la comarca) -->
+<section class="dades" data-stop="3" data-background-color="#F1FBF6" data-anim="sender">
+  <svg class="relleu" data-seed="9" data-lines="14"></svg>
+  <div class="marc">
+    <div class="parada"><span class="num">3</span>Metodologia · vol sobre la comarca</div>
+    <h2 class="titular">Hem combinat <em>5 mètodes</em> en 10 fases.</h2>
+    <div class="sender pendent" data-pendent="Noms de les 10 fases: copiar del TR final">
+      <svg viewBox="0 0 1680 520" preserveAspectRatio="xMidYMid meet">
+        <path class="traç" d="M40 400 C 200 400 220 260 380 260 S 560 380 720 360 S 900 160 1060 180 S 1260 340 1400 300 S 1580 120 1650 120"/>
+        <g class="fites"></g>
+      </svg>
+    </div>
+  </div>
+  <p class="font-peu">Fases i calendari: TR, capítol 2</p>
+  <aside class="notes">[0:40 · RETALLABLE] A2. «Teoria, benchmarking, prototip, simulació i l'índex IIT, en deu fases.» Una sola frase si anem tard.
+Pont → A1: «I tot comença pel territori.»</aside>
+</section>
+
+<!-- ===================================================== 4 · TERRITORI (plana del Vallès) -->
+<section class="dades" data-stop="4" data-background-color="#F1FBF6" data-anim="territori">
+  <div class="marc">
+    <div class="parada"><span class="num">4</span>Territori · plana del Vallès</div>
+    <h2 class="titular">El <em>70,8 %</em> de la gent viu on hi ha només el 23,8 % de les places turístiques.</h2>
+    <div class="cols c-5-7" style="gap:120px">
+      <div>
+        <div class="mosaic"></div>
+        <p class="etq" style="margin-top:22px"><b style="color:var(--text)">■ 25</b> municipis amb menys pressió turística · <span style="color:var(--gris)">■ 13</span> restants · <b class="count" data-dada="municipis">38</b> en total</p>
+      </div>
+      <div class="barres">
+        <div class="barra"><div class="lbl"><span>Població</span><b class="acc"><span class="count" data-dada="pressio_poblacio" data-dec="1">70,8</span> %</b></div><div class="pista"><div class="ple acc" data-w="70.8"></div></div></div>
+        <div class="barra"><div class="lbl"><span>Places turístiques</span><b><span class="count" data-dada="pressio_places" data-dec="1">23,8</span> %</b></div><div class="pista"><div class="ple" data-w="23.8"></div></div></div>
+        <p class="etq">Mentrestant, Granollers, Caldes i Fogars de Montclús concentren el <span data-dada-text="places_3"></span> de les places.</p>
+      </div>
+    </div>
+  </div>
+  <p class="font-peu">Càlcul propi a partir d'Idescat (2025) · TR, 6.5 · 38 municipis: Aiguafreda, a Osona des del 2025 · Mapa ICGC (CC BY 4.0): <span class="pendent" data-pendent="Substituir mosaic per mapa ICGC si hi ha temps">pendent</span></p>
+  <aside class="notes">[1:10] A1. «Vint-i-cinc dels 38 municipis concentren gairebé tres quartes parts de la població, però menys d'una quarta part de les places turístiques. El turisme es queda en tres punts.»
+Pregunta probable: «Per què el Vallès Oriental?» → hi vivim i reuneix muntanya, ciutat, patrimoni i producte local.
+Pont → A2: «I si avui vols passar-hi una tarda… [A2] us ho ensenya.»</aside>
+</section>
+
+<!-- ===================================================== 5 · PROBLEMA I BENCHMARKING (Granollers) -->
+<section class="dades" data-stop="5" data-background-color="#F1FBF6" data-anim="mobils">
+  <div class="marc">
+    <div class="parada"><span class="num">5</span>Problema · Granollers</div>
+    <h2 class="titular">Avui, una sola tarda al Vallès demana <em>quatre apps diferents</em>.</h2>
+    <div class="mobils">
+      <div class="mobil"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18c3-6 6 2 9-4s4-6 7-8"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="6" r="1.5"/></svg></div>Rutes</div>
+      <div class="mobil"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div>Mapa</div>
+      <div class="mobil"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10"/></svg></div>Restaurant</div>
+      <div class="mobil"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l1.5-4M16 21l-1.5-4"/></svg></div>Transport</div>
+      <div class="mobil valia" hidden><div class="ico"><svg viewBox="0 0 64 64" style="stroke:none"><path d="M32 4C14 18 10 38 32 60 54 38 50 18 32 4Z" fill="#0B3D2A"/></svg></div>Valia</div>
+    </div>
+    <span class="fragment" data-accio="fusiona"></span>
+  </div>
+  <aside class="notes">[1:20 · retallable a una frase] A2. «Per passar una tarda al Vallès necessites una app per a la ruta, una altra per al mapa, una per menjar i una per al transport.» → avancem: els quatre mòbils es fusionen en un.
+Pont: «I això és el que diu el benchmarking.»</aside>
+</section>
+
+<section class="dades" data-stop="5" data-background-color="#F1FBF6" data-anim="matriu">
+  <div class="marc">
+    <div class="parada"><span class="num">5</span>Benchmarking · Granollers</div>
+    <h2 class="titular">Cap app uneix <em>ruta, patrimoni, comerç Km0 i recompensa</em>.</h2>
+    <table class="matriu pendent" data-pendent="Copiar apps i funcions del benchmarking del TR (sense xifres de Wikiloc)">
+      <thead><tr><th></th><th>Rutes</th><th>Mapes</th><th>Restauració</th><th>Transport</th><th class="valia">Valia</th></tr></thead>
+      <tbody>
+        <tr><td>Ruta a mida</td><td><i class="si"></i></td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="no"></i></td><td class="valia"><i class="si"></i></td></tr>
+        <tr><td>Patrimoni explicat</td><td><i class="no"></i></td><td><i class="si"></i></td><td><i class="no"></i></td><td><i class="no"></i></td><td class="valia"><i class="si"></i></td></tr>
+        <tr><td>Comerç Km0</td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="si"></i></td><td><i class="no"></i></td><td class="valia"><i class="si"></i></td></tr>
+        <tr><td>Recompensa al comerç</td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="no"></i></td><td class="valia"><i class="si"></i></td></tr>
+        <tr><td>Mesura d'impacte</td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="no"></i></td><td class="valia"><i class="si"></i></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="font-peu">Benchmarking: TR, capítol 5</p>
+  <aside class="notes">A2. Només la columna de Valia queda completa. Pregunta probable: «Què aporta Valia que no tingui Wikiloc?» → Wikiloc guarda rutes; Valia uneix ruta, patrimoni, comerç Km0 i recompensa en una sola experiència i en mesura l'impacte.
+Pont → A1: «Així que vam dissenyar una altra cosa: una microaventura.»</aside>
+</section>
+
+<!-- ===================================================== 6 · SOLUCIÓ (Sant Miquel del Fai) -->
+<section class="cine" data-stop="6" data-background-color="#0B3D2A" data-anim="solucio">
+  <svg class="relleu" data-seed="13" data-lines="20"></svg>
+  <div class="marc">
+    <div class="parada"><span class="num">6</span>Solució · Sant Miquel del Fai</div>
+    <h2 class="titular">Una microaventura uneix <em>ruta, patrimoni, producte Km0 i comerç</em> en una tarda.</h2>
+    <div class="cols c-7-5" style="align-items:stretch">
+      <div class="mapa-ruta">
+        <svg viewBox="0 0 1000 520">
+          <path class="r-base" d="M60 440 C 180 420 220 300 330 300 S 470 380 560 300 S 700 120 820 150 S 950 260 960 90"/>
+          <path class="r" id="ruta-solucio" d="M60 440 C 180 420 220 300 330 300 S 470 380 560 300 S 700 120 820 150 S 950 260 960 90"/>
+          <g class="punt" data-t="0"><circle cx="60" cy="440" r="18"/><text x="60" y="500" text-anchor="middle">Ruta</text></g>
+          <g class="punt" data-t=".36"><circle cx="330" cy="300" r="18"/><text x="330" y="250" text-anchor="middle">Patrimoni</text></g>
+          <g class="punt" data-t=".6"><circle cx="560" cy="300" r="18"/><text x="560" y="360" text-anchor="middle">Producte Km0</text></g>
+          <g class="punt" data-t="1"><circle cx="960" cy="90" r="18"/><text x="900" y="50" text-anchor="middle">Comerç</text></g>
+          <g id="mascota"><circle r="30" fill="#00A86B"/><path d="M0 -18C-11 -9 -13 4 0 18 13 4 11 -9 0 -18Z" fill="#0B3D2A"/></g>
+        </svg>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:28px">
+        <div class="punts"><span id="punts-n">0</span><small>punts per bescanviar</small></div>
+        <p class="etq" style="font-size:28px">Cada parada suma punts que es bescanvien en un comerç local.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">[1:10] A1. La mascota recorre la ruta i a cada punt suma punts: «Surts, descobreixes el patrimoni, tastes producte Km0 i acabes en un comerç del poble, on bescanvies els punts.»
+Mascota provisional: substituir pel SVG de la mascota de Valia.
+Pont: «I ara us ho ensenyem de veritat.»</aside>
+</section>
+
+<!-- ===================================================== 7 · PROTOTIP EN DIRECTE (Caldes de Montbui) -->
+<section class="dades" data-stop="7" data-background-color="#F1FBF6" data-anim="demo">
+  <div class="marc">
+    <div class="parada"><span class="num">7</span>Prototip en directe · Caldes de Montbui</div>
+    <div class="cols c-7-5" style="align-items:center">
+      <div>
+        <h2 class="titular">En tres tocs, Valia crea una ruta a mida i <em>la recompensa al comerç local</em>.</h2>
+        <ol class="passos">
+          <li class="fragment">Ruta a mida: «2 hores per Caldes, patrimoni i un lloc per menjar»</li>
+          <li class="fragment">Fitxa: termes romans, font del Lleó i punt Km0 <span class="tag prov">exemple</span></li>
+          <li class="fragment">Bescanvi de punts en un comerç</li>
+        </ol>
+        <div style="display:flex;gap:28px;align-items:center;margin-top:48px">
+          <div class="qr" data-qr="app" style="width:170px;height:170px"></div>
+          <span class="etq">Proveu-la durant les preguntes</span>
+        </div>
+      </div>
+      <div class="telefon">
+        <div class="pantalla">
+          <iframe data-src-pwa title="Valia PWA" loading="lazy"></iframe>
+          <video data-plan-b muted playsinline preload="none" style="display:none"></video>
+          <div class="buit pendent" data-pendent="Configura js/config.js → pwaLocal">PWA en local<br>(sense wifi)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">[1:20 · màx. 80 s de demo] A1 fa la demo dins el marc de mòbil (PWA en local, sense wifi).
+1) Ruta a mida 2) Fitxa de la ruta 3) Bescanvi. PLA B: tecla V → vídeo de 20 s de la mateixa demo.
+Extra: en acabar, A1 dona al tribunal un mòbil amb l'app oberta a la ruta de Caldes mentre A2 explica l'IIT.
+Pont → A2: «I com sabem si una ruta té impacte? [A2] us explica com ho hem mesurat.»</aside>
+</section>
+
+<!-- ===================================================== 8 · IIT (Montnegre-Corredor) -->
+<section class="dades" data-stop="8" data-background-color="#F1FBF6" data-anim="iit">
+  <div class="marc">
+    <div class="parada"><span class="num">8</span>IIT · Montnegre-Corredor</div>
+    <h2 class="titular">Hem creat un índex que mesura l'impacte d'una ruta en <em>cinc dimensions</em>.</h2>
+    <div class="cols c-7-5" style="align-items:start">
+      <div>
+        <div class="formula"><span class="t">IIT</span><span class="t">=</span><span class="t">Σ</span><span class="t">w<sub>i</sub>·I<sub>i</sub></span></div>
+        <div class="dims pendent" data-pendent="Noms i pesos de les 5 dimensions: copiar del TR final" style="grid-template-columns:1fr 1fr">
+          <div class="dim fragment"><b>I<sub>1</sub></b><span>CO₂e evitat</span></div>
+          <div class="dim fragment"><b>I<sub>2</sub></b><span>Accés sostenible</span></div>
+          <div class="dim fragment"><b>I<sub>3</sub></b><span>Activitat física</span></div>
+          <div class="dim fragment"><b>I<sub>4</sub></b><span>Economia local Km0</span></div>
+          <div class="dim fragment"><b>I<sub>5</sub></b><span>Patrimoni i territori</span></div>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <svg class="radar fragment" viewBox="-320 -320 640 640"></svg>
+        <p class="etq pendent" data-pendent="Valors reals del perfil de Caldes (TR)">Perfil calculat · ruta de Caldes</p>
+      </div>
+    </div>
+  </div>
+  <p class="font-peu">Mètode: manual d'indicadors compostos OCDE-JRC · factors d'emissió OCCC · indicadors ETIS, OCDE, OMS</p>
+  <aside class="notes">[1:30] A2. La fórmula es construeix peça a peça (cada → afegeix una dimensió). Després el perfil de Caldes.
+NO diem «contaminació zero»: «model de baix impacte ambiental, mesurat amb l'I1: CO₂e evitat».
+Preguntes probables: «L'IIT és oficial?» → no, és una proposta nostra amb indicadors oficials que cal validar amb dades reals. «Com heu fixat els pesos?» → manual OCDE-JRC + la classificació gairebé no canvia amb pesos iguals.
+Pont: «I funciona l'app? L'hem posat a prova.»</aside>
+</section>
+
+<!-- ===================================================== 9 · VALIDACIÓ (Gallecs) -->
+<section class="dades" data-stop="9" data-background-color="#F1FBF6" data-anim="validacio">
+  <div class="marc">
+    <div class="parada"><span class="num">9</span>Validació · Gallecs <span class="tag sim" style="margin-left:12px">Simulació</span></div>
+    <h2 class="titular">En la simulació, l'app supera el llindar d'usabilitat, però <em>el bescanvi encalla els adults</em>.</h2>
+    <div class="cols" style="gap:120px">
+      <div>
+        <div class="xifra acc" style="font-size:200px"><span class="count" data-dada="sus" data-dec="1">72,1</span></div>
+        <p class="etq">puntuació SUS · veredicte <b>provisional</b></p>
+        <div class="llindar">
+          <div class="escala"></div><div class="valor" data-w="72.1"></div>
+          <div class="marca" style="left:68%"><span>llindar 68</span></div>
+          <span class="eixx" style="left:0">0</span><span class="eixx" style="right:0">100</span>
+        </div>
+      </div>
+      <div class="tasques pendent" data-pendent="% de tasques sense ajuda: copiar de la validació 5.7">
+        <p class="etq" style="margin:0 0 6px">Tasques completades sense ajuda</p>
+        <div class="tasca"><span>Crear ruta</span><div class="pista"><div class="ple" data-w="90"></div></div><b>90 %</b></div>
+        <div class="tasca"><span>Consultar fitxa</span><div class="pista"><div class="ple" data-w="85"></div></div><b>85 %</b></div>
+        <div class="tasca mal"><span>Bescanviar (adults)</span><div class="pista"><div class="ple" data-w="45"></div></div><b>45 %</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="font-peu" data-font="sus"></p>
+  <aside class="notes">[1:10] A2. «Amb una simulació autoritzada per la tutoria, reproduïble i etiquetada, l'app supera el llindar de 68 del SUS. Però el bescanvi és on els adults s'encallen.»
+Pregunta probable: «Els resultats són reals?» → no, és una simulació; per això els veredictes són provisionals. El kit de la prova real ja està llest.
+Pont → A1: «I això ens porta al que encara no tenim.»</aside>
+</section>
+
+<!-- ===================================================== 10 · LIMITACIONS (bosc al capvespre) -->
+<section class="cine" data-stop="10" data-background-color="#0A2E20" data-anim="limitacions">
+  <svg class="relleu" data-seed="17" data-lines="16"></svg>
+  <div class="marc">
+    <div class="parada"><span class="num">10</span>Limitacions · bosc al capvespre</div>
+    <h2 class="titular">Encara no tenim <em>usuaris reals</em> ni l'estudi econòmic.</h2>
+    <div class="trams">
+      <div class="tram"><span>Dades reals<small>validació amb simulació</small></span><svg viewBox="0 0 1000 30" preserveAspectRatio="none"><line class="fet" x1="5" y1="15" x2="380" y2="15"/><line class="falta" x1="420" y1="15" x2="995" y2="15"/></svg></div>
+      <div class="tram"><span>Viabilitat econòmica<small>fora de l'abast · pas següent</small></span><svg viewBox="0 0 1000 30" preserveAspectRatio="none"><line class="fet" x1="5" y1="15" x2="120" y2="15"/><line class="falta" x1="160" y1="15" x2="995" y2="15"/></svg></div>
+      <div class="tram"><span>Prova pilot<small>15–30 persones · kit preparat</small></span><svg viewBox="0 0 1000 30" preserveAspectRatio="none"><line class="fet" x1="5" y1="15" x2="260" y2="15"/><line class="falta" x1="300" y1="15" x2="995" y2="15"/></svg></div>
+      <div class="tram"><span>Ús d'IA declarat<small>eines, per a què i què hem revisat</small></span><svg viewBox="0 0 1000 30" preserveAspectRatio="none"><line class="fet" x1="5" y1="15" x2="995" y2="15"/></svg></div>
+    </div>
+  </div>
+  <aside class="notes">[0:40] A1. Honestedat: «Encara no tenim usuaris reals: la validació és una simulació. L'estudi econòmic queda fora de l'abast. El pas següent és una prova pilot amb 15–30 persones i convenis amb comerços. I declarem l'ús d'IA a l'annex.»
+Pregunta probable: «Què faríeu amb sis mesos més?» → prova pilot, estudi econòmic, convenis.
+Pont → A2: «Amb tot això, tornem a la pregunta.»</aside>
+</section>
+
+<!-- ===================================================== 11 · CONCLUSIONS (mirador final) -->
+<section class="dades" data-stop="11" data-background-color="#F1FBF6" data-anim="conclusions">
+  <div class="marc">
+    <div class="parada"><span class="num">11</span>Conclusions · mirador final</div>
+    <h2 class="titular pendent" data-pendent="Resposta a la pregunta en una frase: copiar del TR final">Sí: una app pot reconnectar la gent amb el Vallès, <em>i ara cal provar-ho amb usuaris reals</em>.</h2>
+    <div class="veredictes">
+      <div class="veredicte ok fragment puja"><span class="v">Verificada · provisional</span><div class="h">H1</div><p class="pendent" data-pendent="Del TR">Hipòtesi d'ús i usabilitat</p><div class="ind">SUS 72,1 &gt; 68 · simulació</div></div>
+      <div class="veredicte parcial fragment puja"><span class="v">Parcial</span><div class="h">H2</div><p class="pendent" data-pendent="Del TR">Hipòtesi d'impacte territorial</p><div class="ind">IIT · perfil de Caldes</div></div>
+      <div class="veredicte oberta fragment puja"><span class="v">Oberta</span><div class="h">H3</div><p class="pendent" data-pendent="Del TR">Hipòtesi d'economia i màrqueting</p><div class="ind">Fora d'abast · pas següent</div></div>
+    </div>
+  </div>
+  <aside class="notes">[1:20] A2 → A1. Les tres banderes tornen amb el seu veredicte i l'indicador que el demostra. Veredictes i indicadors: COPIAR DEL TR FINAL (els d'aquí són provisionals).
+Si la H3 ja no és al TR: dues banderes.
+Pont → A1: tancament.</aside>
+</section>
+
+<!-- ===================================================== 12 · TANCAMENT (la càmera s'enlaira) -->
+<section class="cine tancament" data-stop="12" data-background-color="#0B3D2A" data-anim="tancament">
+  <svg class="relleu" data-seed="7" data-lines="22"></svg>
+  <div class="marc" style="justify-content:center">
+    <div class="cols c-7-5">
+      <p class="lema split">Surt.<br>Explora.<br><em>Suma.</em></p>
+      <div class="qr-box">
+        <div class="qr" data-qr="lectura" style="width:300px;height:300px"></div>
+        <span style="font-size:26px">Valia + versió de lectura</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">[0:30] A1 + A2. Sense «Gràcies». A1: «El Vallès que encara no has viscut és a una tarda de distància.» Junts: «Surt. Explora. Suma.» I silenci: esperem les preguntes.
+Tecla ↓ per a l'annex si el tribunal pregunta.</aside>
+</section>
+
+<!-- ===================================================== ANNEX (tecla ↓, no compta en el temps) -->
+<section>
+  <section class="dades annex" data-stop="12" data-background-color="#F1FBF6">
+    <div class="marc"><div class="parada">Annex · A</div><h2 class="titular">Hipòtesi → indicador → prova</h2>
+      <table class="taula pendent" data-pendent="Copiar del TR final"><thead><tr><th>Hipòtesi</th><th>Indicador</th><th>Prova</th><th>Veredicte</th></tr></thead>
+      <tbody><tr><td>H1 · ús</td><td>SUS ≥ 68, tasques sense ajuda</td><td>Simulació 5.7</td><td>Verificada (provisional)</td></tr>
+      <tr><td>H2 · impacte</td><td>IIT, 5 dimensions</td><td>Perfil de Caldes</td><td>Parcial</td></tr>
+      <tr><td>H3 · economia</td><td>—</td><td>Fora d'abast</td><td>Oberta</td></tr></tbody></table></div>
+  </section>
+  <section class="dades annex" data-stop="12" data-background-color="#F1FBF6">
+    <div class="marc"><div class="parada">Annex · B</div><h2 class="titular">Càlcul complet de l'IIT</h2><p class="lead pendent" data-pendent="Taula de pesos, normalització i càlcul del TR">Pesos, normalització, factors OCCC i anàlisi de sensibilitat (pesos iguals).</p></div>
+  </section>
+  <section class="dades annex" data-stop="12" data-background-color="#F1FBF6">
+    <div class="marc"><div class="parada">Annex · C</div><h2 class="titular">Fitxa de la simulació</h2><p class="lead pendent" data-pendent="n, llavor, supòsits: copiar del TR">n, llavor, supòsits i autorització de la tutoria.</p></div>
+  </section>
+  <section class="dades annex" data-stop="12" data-background-color="#F1FBF6">
+    <div class="marc"><div class="parada">Annex · D</div><h2 class="titular">Benchmarking complet · DAFO</h2><p class="lead pendent" data-pendent="Del TR (Wikiloc: fixar una sola xifra)">Taula completa i DAFO.</p></div>
+  </section>
+  <section class="dades annex" data-stop="12" data-background-color="#F1FBF6">
+    <div class="marc"><div class="parada">Annex · E</div><h2 class="titular">Marc legal: RGPD i LSSI</h2><p class="lead">Dades agregades, consentiment explícit per a la pregunta de salut i autorització familiar per a menors.</p></div>
+  </section>
+  <section class="dades annex" data-stop="12" data-background-color="#F1FBF6">
+    <div class="marc"><div class="parada">Annex · F</div><h2 class="titular">Declaració d'ús d'IA</h2><p class="lead pendent" data-pendent="Copiar la declaració del TR">Quines eines, per a què, i què hem decidit i revisat nosaltres — al TR, al prototip i en aquesta presentació.</p></div>
+  </section>
+  <section class="dades annex" data-stop="12" data-background-color="#F1FBF6">
+    <div class="marc"><div class="parada">Annex · G</div><h2 class="titular">Fonts de les xifres</h2><table class="taula" id="taula-fonts" style="font-size:20px"></table></div>
+  </section>
+</section>
+
+</div>
+</div>
+
+<div id="ruta"><svg viewBox="0 0 1920 96" preserveAspectRatio="none"></svg></div>
+
+<script src="vendor/reveal.js"></script>
+<script src="vendor/notes.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="js/dades.js"></script>
+<script src="assets/seq/manifest.js"></script>
+<script src="js/relleu.js"></script>
+<script src="js/sequence.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

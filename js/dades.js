@@ -1,0 +1,195 @@
+// GENERAT des de dades.json — no editar a mà
+window.DADES = {
+  "_llegenda": "estat: 'verificat' = la xifra és al TR final amb la seva font · 'PENDENT' = cal obrir la font original abans d'usar-la · 'simulacio' = dada de la simulació autoritzada (sempre amb etiqueta). Regla d'or: tota xifra ha de coincidir amb la versió FINAL del TR (Google Docs).",
+  "xifres": [
+    {
+      "id": "visites_montseny",
+      "dada": "Visites al Parc Natural del Montseny",
+      "valor": 522917,
+      "unitat": "visites/any",
+      "any": 2023,
+      "font": "Parc Natural del Montseny (TR, 6.5)",
+      "url": "",
+      "on": "Ganxo",
+      "estat": "verificat"
+    },
+    {
+      "id": "bus_parc",
+      "dada": "Usuaris del Bus Parc sobre les visites",
+      "valor": 5.5,
+      "valor_alt": 3.7,
+      "unitat": "%",
+      "text": "menys del 6 %",
+      "any": 2023,
+      "font": "Parc Natural del Montseny (TR, 6.5)",
+      "url": "",
+      "on": "Ganxo",
+      "estat": "verificat",
+      "nota": "La font dona dues xifres (3,7 % i 5,5 %). A pantalla: ≤ 5,5 % → «menys del 6 %». Verificar a la font original."
+    },
+    {
+      "id": "municipis",
+      "dada": "Municipis del Vallès Oriental",
+      "valor": 38,
+      "unitat": "municipis",
+      "any": 2026,
+      "font": "Idescat",
+      "url": "https://www.idescat.cat/",
+      "on": "Territori",
+      "estat": "verificat",
+      "nota": "Aiguafreda, a Osona des del 2025. Confirmar que el TR final diu 38."
+    },
+    {
+      "id": "pressio_poblacio",
+      "dada": "Població dels 25 municipis amb menys pressió turística",
+      "valor": 70.8,
+      "unitat": "%",
+      "any": 2025,
+      "font": "Càlcul propi a partir d'Idescat (TR, 6.5)",
+      "url": "",
+      "on": "Territori",
+      "estat": "verificat"
+    },
+    {
+      "id": "pressio_places",
+      "dada": "Places turístiques en aquests 25 municipis",
+      "valor": 23.8,
+      "unitat": "%",
+      "any": 2025,
+      "font": "Càlcul propi a partir d'Idescat (TR, 6.5)",
+      "url": "",
+      "on": "Territori",
+      "estat": "verificat"
+    },
+    {
+      "id": "places_3",
+      "dada": "Places concentrades a Granollers, Caldes de Montbui i Fogars de Montclús",
+      "valor": 40.7,
+      "unitat": "%",
+      "any": 2025,
+      "font": "Idescat (TR, 6.5)",
+      "url": "",
+      "on": "Territori",
+      "estat": "verificat"
+    },
+    {
+      "id": "poblacio",
+      "dada": "Població de la comarca",
+      "valor": 428782,
+      "unitat": "habitants",
+      "any": 2025,
+      "font": "Idescat",
+      "url": "https://www.idescat.cat/",
+      "on": "Territori",
+      "estat": "verificat"
+    },
+    {
+      "id": "pernoctacions",
+      "dada": "Pernoctacions",
+      "valor": 1085845,
+      "unitat": "pernoctacions",
+      "text": "2,53 per habitant",
+      "any": 2024,
+      "font": "Consell Comarcal del Vallès Oriental (TR, 6.5)",
+      "url": "",
+      "on": "Territori",
+      "estat": "verificat"
+    },
+    {
+      "id": "pasos",
+      "dada": "Infants i joves de 8 a 16 anys que fan l'activitat física recomanada",
+      "valor": 1,
+      "text": "1 de cada 3",
+      "unitat": "de cada 3",
+      "any": 2023,
+      "font": "Zapico et al., estudi PASOS (TR, 2.1)",
+      "url": "",
+      "on": "Problema",
+      "estat": "verificat"
+    },
+    {
+      "id": "oms_adolescents",
+      "dada": "Adolescents que no compleixen la recomanació de l'OMS (món)",
+      "valor": 80,
+      "unitat": "%",
+      "text": "adults: 31 %",
+      "any": 2024,
+      "font": "OMS, nota descriptiva",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+      "on": "Problema (context)",
+      "estat": "PENDENT",
+      "nota": "Afegir al TR i verificar a la font original."
+    },
+    {
+      "id": "esca_pantalles",
+      "dada": "Infants de 3 a 14 anys amb més de 2 h diàries de pantalla a Catalunya",
+      "valor": 39.6,
+      "unitat": "%",
+      "any": 2024,
+      "font": "ESCA 2024, citada al Diari de Tarragona",
+      "url": "",
+      "on": "Variant D (no s'usa)",
+      "estat": "PENDENT",
+      "nota": "Buscar l'informe original de l'ESCA."
+    },
+    {
+      "id": "despesa_excursio",
+      "dada": "Despesa mitjana per excursió amb destinació Catalunya",
+      "valor": 41.24,
+      "unitat": "€/persona",
+      "any": 2025,
+      "font": "INE, Encuesta de Turismo de Residentes (TR, 6.3)",
+      "url": "",
+      "on": "IIT (Km0)",
+      "estat": "verificat"
+    },
+    {
+      "id": "senderisme",
+      "dada": "Població de 15 anys o més que fa senderisme i muntanyisme (Espanya)",
+      "valor": 15.6,
+      "unitat": "%",
+      "any": "2024/25",
+      "font": "MEFPD (TR, 6.5)",
+      "url": "",
+      "on": "Problema / mercat",
+      "estat": "verificat"
+    },
+    {
+      "id": "wikiloc",
+      "dada": "Rutes i usuaris de Wikiloc",
+      "valor": null,
+      "unitat": "",
+      "text": "82 M / 21 M o 75 M / 20 M segons la font",
+      "any": 2026,
+      "font": "Contradicció detectada a la revisió d'Eva",
+      "url": "",
+      "on": "Benchmarking",
+      "estat": "PENDENT",
+      "nota": "No usar fins a fixar-ne una amb font i data."
+    },
+    {
+      "id": "sus",
+      "dada": "Puntuació SUS de la PWA",
+      "valor": 72.1,
+      "unitat": "punts",
+      "llindar": 68,
+      "any": 2026,
+      "font": "Validació 5.7 del TR (simulació autoritzada per la tutoria)",
+      "url": "",
+      "on": "Validació",
+      "estat": "simulacio"
+    },
+    {
+      "id": "superficie",
+      "dada": "Superfície del Vallès Oriental",
+      "valor": 727,
+      "unitat": "km²",
+      "any": 2025,
+      "font": "Idescat",
+      "url": "https://www.idescat.cat/",
+      "on": "Preguntes",
+      "estat": "PENDENT",
+      "nota": "Comprovar la xifra exacta a Idescat abans d'usar-la."
+    }
+  ]
+};

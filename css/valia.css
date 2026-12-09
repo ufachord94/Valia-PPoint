@@ -1,0 +1,271 @@
+/* ============================================================
+   La ruta Valia · sistema visual
+   Escala pensada per a 1920×1080 (reveal escala la resta).
+   Regles: cos ≥ 28 px · titulars 52–64 px · xifres clau ≥ 120 px
+   · fonts al peu 20 px · contrast ≥ 4,5:1
+   ============================================================ */
+:root {
+  --bosc: #0B3D2A;      /* fons foscos i titulars */
+  --bosc-2: #124d37;
+  --menta: #F1FBF6;     /* fons de dades */
+  --text: #006B47;      /* text i enllaços sobre menta (6,3:1) */
+  --esmeralda: #00A86B; /* només accent, sempre amb text negre */
+  --tinta: #0B1F17;
+  --gris: #6B7F76;      /* elements de context (4,6:1 sobre menta) */
+  --gris-clar: #C9D8D0;
+  --ok: #00A86B;        /* verificada */
+  --parcial: #E0A800;   /* parcial */
+  --obert: #8A9A93;     /* oberta / no verificada */
+  --pendent: #D9480F;   /* marca de producció: dada PENDENT */
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --ruta-h: 96px;
+}
+
+html, body { background: var(--bosc); }
+.reveal { font-family: var(--sans); font-size: 30px; color: var(--tinta); }
+.reveal .slides { text-align: left; }
+.reveal .slides section { padding: 0; height: 100%; box-sizing: border-box; }
+.reveal .slides > section, .reveal .slides > section > section { width: 1920px; height: 1080px; }
+
+/* ---------- fons ---------- */
+.reveal section.cine { color: #EAF6EF; }
+.reveal section.dades { color: var(--tinta); }
+.reveal .backgrounds .slide-background { transition: background-color .6s; }
+
+/* ---------- maquetació ---------- */
+.marc { position: absolute; inset: 96px 120px calc(var(--ruta-h) + 56px) 120px; display: flex; flex-direction: column; }
+.marc.centre { align-items: center; justify-content: center; text-align: center; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; flex: 1; }
+.cols.c-5-7 { grid-template-columns: 5fr 7fr; }
+.cols.c-7-5 { grid-template-columns: 7fr 5fr; }
+
+/* ---------- tipografia ---------- */
+.parada { font: 600 22px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin-bottom: 28px; display: flex; gap: 14px; align-items: center; }
+.cine .parada { color: #8FD9B6; }
+.parada .num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--esmeralda); color: #000; letter-spacing: 0; font-size: 20px; }
+.titular { font: 500 60px/1.08 var(--serif); letter-spacing: -.015em; color: var(--bosc); margin: 0 0 40px; max-width: 1500px; text-wrap: balance; font-variation-settings: "opsz" 72, "SOFT" 30; }
+.cine .titular { color: #fff; }
+.titular em { font-style: italic; color: var(--text); }
+.cine .titular em { color: #8FD9B6; }
+.lead { font-size: 34px; line-height: 1.35; max-width: 1100px; color: inherit; }
+.mega { font: 400 280px/.9 var(--serif); letter-spacing: -.04em; color: var(--bosc); font-variation-settings: "opsz" 144, "SOFT" 50; font-variant-numeric: lining-nums; }
+.cine .mega { color: #fff; }
+.mega small { font-size: .38em; letter-spacing: -.01em; }
+.mega em { font-style: italic; }
+.xifra { font: 500 140px/1 var(--serif); color: var(--bosc); letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; }
+.xifra.acc { color: var(--text); }
+.etq { font-size: 28px; line-height: 1.3; color: var(--gris); }
+.cine .etq { color: #B8D4C6; }
+
+.font-peu { position: absolute; left: 120px; bottom: calc(var(--ruta-h) + 18px); font-size: 20px; color: var(--gris); }
+.cine .font-peu { color: #9FBFB0; }
+
+/* ---------- etiquetes de rigor ---------- */
+.tag { display: inline-flex; align-items: center; gap: 10px; font: 700 20px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 10px 16px; border-radius: 999px; }
+.tag.sim { background: #FFF1C2; color: #5C4300; border: 2px solid #E0A800; }
+.tag.prov { background: transparent; color: var(--gris); border: 2px dashed var(--gris); }
+/* Marques de producció: només visibles en mode esborrany (tecla P) */
+.pendent { outline: 3px dashed var(--pendent); outline-offset: 6px; position: relative; }
+.pendent::after { content: attr(data-pendent); position: absolute; top: -34px; left: 0; font: 700 16px/1 var(--sans); color: #fff; background: var(--pendent); padding: 5px 8px; border-radius: 4px; white-space: nowrap; letter-spacing: .02em; text-transform: none; font-style: normal; }
+body.final .pendent { outline: none; }
+body.final .pendent::after { display: none; }
+
+/* ---------- línia de ruta (motiu que uneix totes les pantalles) ---------- */
+#ruta { position: fixed; left: 0; right: 0; bottom: 0; height: var(--ruta-h); z-index: 30; pointer-events: none; }
+#ruta svg { width: 100%; height: 100%; overflow: visible; }
+#ruta .camí-base { fill: none; stroke: rgba(11,61,42,.18); stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+#ruta .camí-fet { fill: none; stroke: var(--esmeralda); stroke-width: 5; stroke-linecap: round; }
+#ruta .stop { fill: var(--menta); stroke: rgba(11,61,42,.35); stroke-width: 3; transition: fill .4s, stroke .4s; }
+#ruta .stop.fet { fill: var(--esmeralda); stroke: var(--esmeralda); }
+#ruta .lloc { font: 600 15px var(--sans); fill: var(--gris); letter-spacing: .04em; opacity: 0; transition: opacity .4s; }
+#ruta .lloc.actual { opacity: 1; fill: var(--bosc); }
+body.fosc #ruta .camí-base { stroke: rgba(255,255,255,.22); }
+body.fosc #ruta .stop { fill: var(--bosc); stroke: rgba(255,255,255,.4); }
+body.fosc #ruta .stop.fet { fill: var(--esmeralda); stroke: var(--esmeralda); }
+body.fosc #ruta .lloc.actual { fill: #fff; }
+#ruta.amagat { opacity: 0; transition: opacity .6s; }
+#ruta { transition: opacity .6s; }
+
+/* ---------- corbes de nivell (fons de les escenes de cinema) ---------- */
+.relleu { position: absolute; inset: 0; width: 100%; height: 100%; }
+.relleu path { fill: none; stroke: rgba(143,217,182,.16); stroke-width: 1.6; }
+.relleu path.mestra { stroke: rgba(143,217,182,.32); stroke-width: 2.4; }
+.dades .relleu path { stroke: rgba(0,107,71,.08); }
+.dades .relleu path.mestra { stroke: rgba(0,107,71,.14); }
+
+/* ---------- seqüències de fotogrames (renders de Blender) ---------- */
+.seq { position: absolute; inset: 0; overflow: hidden; background: var(--bosc); }
+.seq canvas { width: 100%; height: 100%; display: block; object-fit: cover; }
+.seq .seq-fallback { position: absolute; inset: 0; }
+.seq .seq-info { position: absolute; left: 120px; top: 60px; font: 600 18px var(--sans); color: rgba(255,255,255,.55); letter-spacing: .06em; text-transform: uppercase; }
+.seq .vinyeta { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(4,24,16,.75) 100%); }
+
+/* ---------- logo i mascota (provisionals fins tenir els SVG reals) ---------- */
+.logo { display: inline-flex; align-items: center; gap: 18px; font: 600 64px/1 var(--serif); color: #fff; letter-spacing: -.02em; }
+.logo svg { width: 64px; height: 64px; }
+
+/* ---------- 0 · portada ---------- */
+.portada .comarca { position: absolute; right: 80px; top: 120px; width: 900px; height: 760px; }
+.portada .comarca path { fill: none; stroke: #8FD9B6; stroke-width: 3; }
+.portada .comarca .ruta-portada { stroke: var(--esmeralda); stroke-width: 6; stroke-dasharray: 1 0; }
+.portada h1 { font: 400 220px/.9 var(--serif); color: #fff; letter-spacing: -.04em; margin: 0; font-variation-settings: "opsz" 144, "SOFT" 60; }
+.portada .eslogan { font: italic 400 64px/1.1 var(--serif); color: #8FD9B6; margin-top: 24px; max-width: 900px; }
+
+/* ---------- 1 · ganxo ---------- */
+.una-pregunta { font: italic 400 72px var(--serif); color: #fff; }
+.opcions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin-top: 16px; }
+.opcio { display: flex; gap: 24px; align-items: center; border: 2px solid rgba(255,255,255,.28); border-radius: 18px; padding: 26px 30px; font-size: 38px; color: #fff; transition: all .5s; }
+.opcio b { font: 600 36px var(--serif); width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.1); flex: none; }
+.opcions.revelat .opcio { opacity: .3; }
+.opcions.revelat .opcio.correcta { opacity: 1; background: var(--esmeralda); color: #000; border-color: var(--esmeralda); }
+.opcions.revelat .opcio.correcta b { background: rgba(0,0,0,.12); }
+.qr-box { display: flex; flex-direction: column; align-items: center; gap: 14px; color: #B8D4C6; font-size: 22px; }
+.qr { width: 220px; height: 220px; background: #fff; border-radius: 16px; padding: 14px; box-sizing: border-box; display: grid; place-items: center; }
+.qr svg, .qr img { width: 100%; height: 100%; }
+.qr.buit { background: transparent; border: 3px dashed rgba(255,255,255,.4); color: rgba(255,255,255,.7); font-size: 20px; text-align: center; padding: 20px; }
+.dades .qr.buit { border-color: var(--gris); color: var(--gris); }
+.temps { font: 500 30px var(--sans); color: #8FD9B6; font-variant-numeric: tabular-nums; }
+
+/* ---------- 2 · pregunta i abast ---------- */
+.pregunta-literal { font: italic 400 44px/1.25 var(--serif); color: var(--bosc); border-left: 8px solid var(--esmeralda); padding: 8px 0 8px 36px; max-width: 1500px; }
+.banderes { display: flex; gap: 36px; margin-top: 56px; }
+.bandera { flex: 1; display: flex; gap: 20px; align-items: flex-start; background: #fff; border-radius: 20px; padding: 28px 30px; box-shadow: 0 1px 0 rgba(11,61,42,.08), 0 10px 30px -12px rgba(11,61,42,.18); }
+.bandera svg { width: 54px; height: 64px; flex: none; }
+.bandera .h { font: 700 22px var(--sans); color: var(--text); letter-spacing: .08em; }
+.bandera p { margin: 6px 0 0; font-size: 28px; line-height: 1.3; }
+.abast { display: flex; gap: 48px; margin-top: 48px; font-size: 28px; align-items: center; }
+.abast .dins b { color: var(--text); }
+.abast .fora { color: var(--gris); }
+.abast .fora s { text-decoration-thickness: 3px; }
+
+/* ---------- 3 · metodologia (sender) ---------- */
+.sender { position: relative; flex: 1; }
+.sender svg { width: 100%; height: 100%; overflow: visible; }
+.sender .traç { fill: none; stroke: var(--esmeralda); stroke-width: 8; stroke-linecap: round; }
+.sender .fita circle { fill: #fff; stroke: var(--bosc); stroke-width: 4; }
+.sender .fita text { font: 600 26px var(--sans); fill: var(--bosc); }
+.sender .fita .n { font: 700 22px var(--sans); fill: var(--bosc); text-anchor: middle; }
+.sender .metode { font: 500 34px var(--serif); fill: var(--text); font-style: italic; }
+
+/* ---------- 4 · territori ---------- */
+.mosaic { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; width: 640px; }
+.mosaic i { aspect-ratio: 1; border-radius: 10px; background: var(--gris-clar); }
+.mosaic i.baixa { background: var(--esmeralda); }
+.barres { display: flex; flex-direction: column; gap: 44px; }
+.barra .lbl { display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; margin-bottom: 14px; }
+.barra .lbl b { font: 500 72px var(--serif); color: var(--bosc); }
+.barra .lbl b.acc { color: var(--text); }
+.barra .pista { height: 44px; background: #DCEBE3; border-radius: 8px; overflow: hidden; }
+.barra .ple { height: 100%; background: var(--gris); border-radius: 8px; transform-origin: left; }
+.barra .ple.acc { background: var(--esmeralda); }
+
+/* ---------- 5 · problema ---------- */
+.mobils { display: flex; gap: 48px; justify-content: center; align-items: flex-end; height: 560px; position: relative; }
+.mobil { width: 250px; height: 500px; border-radius: 40px; background: #fff; border: 10px solid var(--bosc); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font: 600 28px var(--sans); color: var(--bosc); box-shadow: 0 30px 60px -30px rgba(11,61,42,.45); }
+.mobil .ico { width: 92px; height: 92px; border-radius: 24px; display: grid; place-items: center; background: #E3F1EA; }
+.mobil .ico svg { width: 52px; height: 52px; stroke: var(--bosc); fill: none; stroke-width: 2.2; }
+.mobil.valia { background: var(--bosc); border-color: var(--esmeralda); color: #fff; width: 300px; height: 560px; }
+.mobil.valia .ico { background: var(--esmeralda); }
+.mobils.fusionat .mobil:not(.valia) { position: absolute; opacity: 0; }
+.matriu { border-collapse: separate; border-spacing: 0; font-size: 28px; width: 100%; }
+.matriu th { font: 600 22px var(--sans); color: var(--gris); text-align: center; padding: 0 18px 18px; letter-spacing: .04em; }
+.matriu th.valia { color: var(--text); }
+.matriu td { padding: 16px 18px; border-top: 1px solid #D3E4DB; text-align: center; }
+.matriu td:first-child { text-align: left; color: var(--tinta); }
+.matriu .si, .matriu .no { display: inline-block; width: 26px; height: 26px; border-radius: 50%; }
+.matriu .si { background: var(--gris); }
+.matriu .no { border: 3px solid var(--gris-clar); box-sizing: border-box; }
+.matriu td.valia { background: rgba(0,168,107,.12); }
+.matriu td.valia .si { background: var(--esmeralda); }
+
+/* ---------- 6 · solució ---------- */
+.mapa-ruta { position: relative; flex: 1; }
+.mapa-ruta svg { width: 100%; height: 100%; overflow: visible; }
+.mapa-ruta .r { fill: none; stroke: var(--esmeralda); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.mapa-ruta .r-base { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 2 18; }
+.mapa-ruta .punt circle { fill: var(--bosc); stroke: #fff; stroke-width: 4; }
+.mapa-ruta .punt.actiu circle { fill: var(--esmeralda); stroke: var(--esmeralda); }
+.mapa-ruta .punt text { font: 600 30px var(--sans); fill: #fff; }
+.mapa-ruta .punt .sub { font: 400 24px var(--sans); fill: #B8D4C6; }
+.punts { font: 500 120px/1 var(--serif); color: #fff; font-variant-numeric: tabular-nums; }
+.punts small { font: 600 28px var(--sans); color: #8FD9B6; letter-spacing: .08em; text-transform: uppercase; display: block; margin-top: 12px; }
+
+/* ---------- 7 · prototip ---------- */
+.telefon { width: 430px; height: 880px; border-radius: 64px; background: #0A0F0D; padding: 18px; box-sizing: border-box; box-shadow: 0 50px 80px -40px rgba(0,0,0,.6); position: relative; margin: -40px auto 0; }
+.telefon .pantalla { width: 100%; height: 100%; border-radius: 48px; overflow: hidden; background: var(--menta); position: relative; }
+.telefon iframe, .telefon video { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+.telefon .buit { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 40px; color: var(--gris); font-size: 24px; }
+.passos { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 30px; counter-reset: p; }
+.passos li { counter-increment: p; display: flex; gap: 24px; align-items: center; font-size: 34px; }
+.passos li::before { content: counter(p); width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #fff; border: 3px solid var(--bosc); font: 600 30px var(--serif); color: var(--bosc); }
+.passos li.current-fragment::before, .passos li.visible::before { background: var(--esmeralda); border-color: var(--esmeralda); color: #000; }
+
+/* ---------- 8 · IIT ---------- */
+.formula { font: 400 96px/1 var(--serif); color: var(--bosc); display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+.formula .t { display: inline-block; }
+.formula sub { font-size: .45em; }
+.dims { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 48px; }
+.dim { background: #fff; border-radius: 18px; padding: 24px; border-top: 8px solid var(--esmeralda); }
+.dim b { font: 600 30px var(--serif); color: var(--text); display: block; }
+.dim span { font-size: 26px; line-height: 1.25; display: block; margin-top: 6px; }
+.radar { width: 640px; height: 640px; }
+.radar .eix { stroke: #C9D8D0; stroke-width: 2; }
+.radar .anell { fill: none; stroke: #DCEBE3; stroke-width: 2; }
+.radar .perfil { fill: rgba(0,168,107,.25); stroke: var(--esmeralda); stroke-width: 5; stroke-linejoin: round; }
+.radar text { font: 600 24px var(--sans); fill: var(--tinta); }
+
+/* ---------- 9 · validació ---------- */
+.llindar { position: relative; height: 120px; margin-top: 40px; width: 1000px; }
+.llindar .escala { position: absolute; left: 0; right: 0; top: 48px; height: 24px; background: #DCEBE3; border-radius: 12px; }
+.llindar .valor { position: absolute; left: 0; top: 48px; height: 24px; background: var(--esmeralda); border-radius: 12px; transform-origin: left; }
+.llindar .marca { position: absolute; top: 20px; width: 4px; height: 80px; background: var(--bosc); }
+.llindar .marca span { position: absolute; top: 88px; left: 50%; transform: translateX(-50%); font-size: 24px; white-space: nowrap; color: var(--bosc); }
+.llindar .eixx { position: absolute; top: 88px; font-size: 22px; color: var(--gris); }
+.tasques { display: flex; flex-direction: column; gap: 26px; }
+.tasca { display: grid; grid-template-columns: 360px 1fr 110px; gap: 24px; align-items: center; font-size: 28px; }
+.tasca .pista { height: 36px; background: #DCEBE3; border-radius: 6px; overflow: hidden; }
+.tasca .ple { height: 100%; background: var(--gris); transform-origin: left; }
+.tasca.mal .ple { background: var(--pendent); }
+.tasca b { font: 600 32px var(--serif); text-align: right; }
+
+/* ---------- 10 · limitacions ---------- */
+.trams { display: flex; flex-direction: column; gap: 40px; }
+.tram { display: grid; grid-template-columns: 360px 1fr; align-items: center; gap: 40px; font-size: 32px; color: #fff; }
+.tram svg { width: 100%; height: 30px; }
+.tram .fet { stroke: var(--esmeralda); stroke-width: 10; stroke-linecap: round; }
+.tram .falta { stroke: rgba(255,255,255,.35); stroke-width: 6; stroke-dasharray: 2 18; stroke-linecap: round; }
+.tram small { display: block; font-size: 24px; color: #B8D4C6; margin-top: 4px; }
+
+/* ---------- 11 · conclusions ---------- */
+.veredictes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 24px; }
+.veredicte { border-radius: 22px; padding: 34px; background: #fff; display: flex; flex-direction: column; gap: 14px; }
+.veredicte .v { align-self: flex-start; font: 700 20px var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 10px 16px; border-radius: 999px; }
+.veredicte.ok .v { background: var(--ok); color: #000; }
+.veredicte.parcial .v { background: #FFE08A; color: #3D2E00; }
+.veredicte.oberta .v { background: #E3E9E6; color: #2D3A34; }
+.veredicte .h { font: 700 22px var(--sans); color: var(--text); letter-spacing: .08em; }
+.veredicte p { margin: 0; font-size: 28px; line-height: 1.3; }
+.veredicte .ind { font-size: 24px; color: var(--gris); border-top: 1px solid #D3E4DB; padding-top: 14px; margin-top: auto; }
+
+/* ---------- 12 · tancament ---------- */
+.tancament .lema { font: 400 200px/1 var(--serif); color: #fff; letter-spacing: -.035em; font-variation-settings: "opsz" 144, "SOFT" 60; }
+.tancament .lema em { color: #8FD9B6; }
+
+/* ---------- annex ---------- */
+.annex .titular { font-size: 52px; }
+.taula { width: 100%; border-collapse: collapse; font-size: 26px; }
+.taula th { text-align: left; font: 600 20px var(--sans); color: var(--gris); letter-spacing: .06em; text-transform: uppercase; padding: 0 16px 14px 0; }
+.taula td { padding: 16px 16px 16px 0; border-top: 1px solid #D3E4DB; vertical-align: top; }
+
+/* ---------- fragments (0,4–1,2 s, mai res es mou mentre parlem) ---------- */
+.reveal .slides section .fragment { transition: opacity .5s ease, transform .5s ease, visibility .5s; }
+.reveal .slides section .fragment.puja { transform: translateY(24px); }
+.reveal .slides section .fragment.puja.visible { transform: none; }
+body.sense-anim *, body.sense-anim *::before { transition: none !important; animation: none !important; }
+
+/* ---------- indicadors de mode (només per a nosaltres) ---------- */
+#modes { position: fixed; top: 14px; right: 18px; z-index: 40; font: 600 14px var(--sans); color: var(--pendent); letter-spacing: .06em; text-transform: uppercase; display: flex; gap: 10px; }
+#modes span { background: rgba(255,255,255,.9); padding: 6px 10px; border-radius: 6px; }
+body.final #modes .esb { display: none; }
+body:not(.sense-anim) #modes .sa { display: none; }
